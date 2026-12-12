@@ -38,14 +38,14 @@ symlink_target = { italic = true }
 
 # Marker
 marker_copied   = { fg = "lightgreen",  bg = "lightgreen" }
-marker_cut      = { fg = "lightpurple",    bg = "lighpurple" }
+marker_cut      = { fg = "black",    bg = "magenta" }
 marker_marked   = { fg = "lightcyan",   bg = "lightcyan" }
 marker_selected = { fg = "lightblue", bg = "lightblue" }
 marker_symbol   = "│"
 
 # Count
-count_copied   = { fg = "white", bg = "green" }
-count_cut      = { fg = "white", bg = "purple" }
+count_copied   = { fg = "white", bg = "magenta" }
+count_cut      = { fg = "white", bg = "cyan" }
 count_selected = { fg = "black", bg = "blue" }
 
 # Border
@@ -78,12 +78,12 @@ normal_main = { bg = "blue", bold = true }
 normal_alt  = { fg = "blue", bg = "gray" }
 
 # Select mode
-select_main = { bg = "purple", bold = true }
-select_alt  = { fg = "purple", bg = "gray" }
+select_main = { bg = "magenta", bold = true }
+select_alt  = { fg = "magenta", bg = "gray" }
 
 # Unset mode
-unset_main = { bg = "purple", bold = true }
-unset_alt  = { fg = "purple", bg = "gray" }
+unset_main = { bg = "magenta", bold = true }
+unset_alt  = { fg = "magenta", bg = "gray" }
 
 # : }}}
 
@@ -109,14 +109,14 @@ sep_right = { open = "", close = "" }
 # Permissions
 perm_sep   = { fg = "darkgray" }
 perm_type  = { fg = "green" }
-perm_read  = { fg = "purple" }
+perm_read  = { fg = "magenta" }
 perm_write = { fg = "cyan" }
-perm_exec  = { fg = "orange" }
+perm_exec  = { fg = "white" }
 
 # Progress
 progress_label  = { bold = true }
 progress_normal = { fg = "green", bg = "black" }
-progress_error  = { fg = "lightblue", bg = "purple" }
+progress_error  = { fg = "lightblue", bg = "magenta" }
 
 # : }}}
 

@@ -1,5 +1,5 @@
 require("obsidian").setup({
+    workspaces = { { name = "notes", path = "~/misc/notes" } },
 	legacy_commands = false,
-	workspaces = { { name = "notes", path = "~/misc/notes" } },
-	picker = { name = "fzf-lua" },
+    ui = { enable = false },
 })

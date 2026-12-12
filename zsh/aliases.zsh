@@ -18,11 +18,16 @@ alias df='df -h'
 alias sozsh='source ~/.zshrc'
 alias zshrc='nvim ~/.zshrc'
 alias nvrc='cd ~/.config/nvim && nvim .'
-alias envrc='cd /mnt/c/Users/muril/.config && nvim .'
 alias tmuxrc='cd ~/.config/tmux && nvim .'
 alias confrc='cd ~/dotfiles/.config/ && nvim .'
 
+# Windows config files
+alias envrc='cd /mnt/c/Users/muril/.config && nvim .'
+alias wprof='cd /mnt/c/Users/muril/Documents/PowerShell && nvim Microsoft.PowerShell_profile.ps1'
+alias win='cd /mnt/c/Users/muril'
+
 alias tmxa='tmux attach'
+alias tmxu='eval $(tmux show-env -s | grep '^PATH=')'
 
 alias c3std='cd /usr/lib/c3c/lib/std && nvim .'
 

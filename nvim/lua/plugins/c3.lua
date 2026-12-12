@@ -1,10 +1,10 @@
 require("c3").setup({
 	lsp = {
 		enable = false, -- Set to false to disable LSP
-		-- cmd = "c3lsp",
-		-- version = "latest", -- (2)
-		-- compiler_path = "/usr/bin/c3c", -- Custom path to c3c binary (3)
-		-- stdlib_path = "/usr/lib/c3c/lib/std/", -- Custom path to C3 standard library (3)
+		cmd = "c3lsp",
+		version = "latest", -- (2)
+		compiler_path = "/usr/bin/c3c", -- Custom path to c3c binary (3)
+		stdlib_path = "/usr/lib/c3c/lib/std/", -- Custom path to C3 standard library (3)
 	},
 	formatter = {
 		enable = true, -- Set to false to disable formatter

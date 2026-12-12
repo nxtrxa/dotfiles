@@ -1,5 +1,12 @@
 local o = vim.opt
 
+vim.g.c_syntax_for_h = 1
+
+vim.g.fff = {
+    lazy_sync = true,
+    debug = { enabled = true, show_scores = true },
+}
+
 o.shiftwidth = 4
 o.tabstop = 4
 o.softtabstop = 4
@@ -52,7 +59,7 @@ o.swapfile = false
 o.undofile = true
 local undodir = vim.fn.expand("~/.vim/undodir")
 if vim.fn.isdirectory(undodir) == 0 then
-	vim.fn.mkdir(undodir, "p")
+    vim.fn.mkdir(undodir, "p")
 end
 o.undodir = undodir
 

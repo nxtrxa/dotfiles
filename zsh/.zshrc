@@ -1,7 +1,10 @@
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
+
 # colours
 autoload -Uz compinit colors zcalc
+
+typeset -g POWERLEVEL9K_INSTANT_PROMPT=off
 
 compinit -d "$XDG_CACHE_HOME/zsh/zcompdump-$ZSH_VERSION"
 
@@ -70,8 +73,8 @@ source "$ZDOTDIR/plugins.zsh"
 source "$ZDOTDIR/prompt.sh"
 
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+export PATH=$PATH:/usr/local/go/bin
 
-# yazi setup
 function y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cxd
     yazi "$@" --cwd-file="$tmp"

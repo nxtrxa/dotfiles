@@ -26,7 +26,7 @@ max_height      = 1200
 cache_dir       = ""
 image_delay     = 30
 image_filter    = "triangle"
-image_quality   = 100
+image_quality   = 90
 ueberzug_scale  = 1
 ueberzug_offset = [ 0, 0, 0, 0 ]
 
