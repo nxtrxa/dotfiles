@@ -1,5 +1,7 @@
-local config_dir = vim.fn.stdpath("config")
-package.path = package.path .. ";" .. config_dir .. "/?.lua" .. ";" .. config_dir .. "/?/init.lua"
-require("configs.boot")
+-- Entry point. All real work lives in lua/user/.
+if vim.fn.has("nvim-0.12") == 0 then
+    vim.notify("This config needs Neovim 0.12 or newer (it uses vim.pack).", vim.log.levels.ERROR)
+    return
+end
 
--- vim.pack.del({'tiny-inline-diagnostic.nvim'})
+require("user")

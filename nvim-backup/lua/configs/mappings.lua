@@ -1,148 +1,388 @@
-local map = vim.keymap.set
+vim.g.mapleader = " "
+vim.g.maplocalleader = " "
 
-local opts = {
-	noremap = true, -- prevent recursive mapping
-	silent = true, -- don't print the command to the cli
-	buffer = bufnr, -- restrict the keymap to the local buffer number
-}
+function Map(mode, lhs, rhs, opts)
+    opts = vim.tbl_deep_extend("force", {
+        noremap = true,
+        silent = true,
+    }, opts or {})
+    vim.keymap.set(mode, lhs, rhs, opts)
+end
 
-map("n", ";", ":", { desc = "CMD enter command mode" }, opts)
-map("n", "<leader>rr", ":restart<CR>", { desc = "Restart neovim" })
-map("i", "jk", "<ESC>", opts)
+--------------------------------------------------
+-- Normal mode utilities
+--------------------------------------------------
+Map("i", "jk", "<ESC>", { desc = "Exit insert mode" })
+Map("n", ";", ":", { noremap = true, desc = "Enter command mode" })
+Map("n", "<leader>rr", ":restart<CR>", { desc = "Restart Neovim" })
+Map("n", "<C-s>", ":wa<CR>", { desc = "Save all buffers" })
+Map("n", "<leader>e", ":Oil<CR>", { desc = "Open Oil file explorer" })
+Map("n", "<leader>q", ":q!<CR>", { desc = "Quit without saving" })
+Map("n", "<leader>mm", "ggVG", { desc = "Select all text" })
 
-map({ "n", "i", "v" }, "<C-s>", ":wa<CR>", opts)
+Map("n", "<leader>bc", ":bd!<CR>", { desc = "Close buffer" })
+Map("n", "<leader>ba", ":%bd!<CR>", { desc = "Close all buffers" })
+Map("n", "<leader>bs", ":bp | bd #<CR>", { desc = "Close split" })
 
-map("n", "<leader>q", ":q!<CR>", opts)
-map("n", "<leader>I", "^", { desc = "Go to begin of line" }, opts)
-map("n", "<leader>O", "$", { desc = "Go to begin of line" }, opts)
+Map("n", "<leader>chx", function()
+    vim.cmd("terminal sudo chmod +x " .. vim.fn.shellescape(vim.fn.expand("%")))
+end, { desc = "Make file executable" })
 
-map("n", "<ESC>", ":nohlsearch<CR>", opts)
+Map("n", "<leader>chw", function()
+    vim.cmd("terminal sudo chmod +w " .. vim.fn.shellescape(vim.fn.expand("%")))
+end, { desc = "Make file writable" })
 
-map({ "i", "n" }, "<C- >", "<C-x><C-o>")
-map({ "i", "n" }, "<C-b>", "<C-x><C-]>")
-
-map("n", "<leader>ct", ":!ctags -R .<CR>", opts)
-map("n", "<leader>gt", "<C-]>", opts)
-map("n", "<leader>gv", "<C-w>v<C-]>", opts)
-map("n", "<leader>gh", "<C-w>s<C-]>", opts)
-map("n", "<leader>gd", ":tselect <C-r><C-w><CR>", opts)
-map("n", "<leader>gD", ":ptag <C-r><C-w><CR>", opts)
-
-map("n", "<leader>bc", ":bd!<CR>", { desc = "Close buffer" }, opts)
-map("n", "<leader>ba", ":%bd!<CR>", { desc = "Close all buffers" }, opts)
-
-map({ "n", "i" }, "<C-y>", ":lua require('MiniFiles').open()<CR>", { desc = "Copy line" })
-map({ "n", "i" }, "<C-n>", "<ESC>viwy", { desc = "Copy word" }, opts)
-
-map("n", "<leader>chx", ":!chmod +x %<CR>", { desc = "Make file executable" }, opts)
-map("n", "<leader>chw", ":!chmod +w %<CR>", { desc = "Make file writable" }, opts)
-
-map("v", "<leader>'", "c''<ESC>P", opts)
-map("v", '<leader>"', 'c""<ESC>P', opts)
-map("v", "<leader>(", "c()<ESC>P", opts)
-map("v", "<leader>{", "c{}<ESC>P", opts)
-map("v", "<leader>[", "c[]<ESC>P", opts)
-map("v", "<leader><", "c<><ESC>P", opts)
-
-map("v", '<C-"', ':s/gv/"gv"<CR>', opts)
-
--- map("i", "'", "''<ESC>i", opts)
--- map("i", '"', '""<ESC>i', opts)
--- map("i", "(", "(, opts)<ESC>i")
--- map("i", "[", "[]<ESC>i", opts)
--- map("i", "{", "{ }<Left><ESC>i", opts)
-
-map("n", "n", "nzzzv", { desc = "Next search result (centered, opts)" })
-map("n", "N", "Nzzzv", { desc = "Previous search result (centered, opts)" })
-map("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered, opts)" })
-map("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered, opts)" })
-
-map("n", "L", "<Cmd>bnext<CR>", { desc = "Next buffer" }, opts)
-map("n", "H", "<Cmd>bprevious<CR>", { desc = "Previous buffer" }, opts)
-
-map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" }, opts)
-map("n", "<C-j>", "<C-w>j", { desc = "Move to bottom window" }, opts)
-map("n", "<C-k>", "<C-w>k", { desc = "Move to top window" }, opts)
-map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" }, opts)
-
-map("n", "<leader>sv", "<Cmd>vsplit<CR>", { desc = "Split window vertically" }, opts)
-map("n", "<leader>sh", "<Cmd>split<CR>", { desc = "Split window horizontally" }, opts)
-map("n", "<C-Up>", "<Cmd>resize +2<CR>", { desc = "Increase window height" }, opts)
-map("n", "<C-Down>", "<Cmd>resize -2<CR>", { desc = "Decrease window height" }, opts)
-map("n", "<C-Left>", "<Cmd>vertical resize -2<CR>", { desc = "Decrease window width" }, opts)
-map("n", "<C-Right>", "<Cmd>vertical resize +2<CR>", { desc = "Increase window width" }, opts)
-
-map("n", "<leader>e", ":Neotree filesystem reveal left toggle<CR>", { desc = "Toggle File Explorer" }, opts)
-
-map("n", "<leader>nv", ":Neotree show filesystem toggle<CR>", { desc = "Show File Explorer" }, opts)
-map("n", "<leader>nb", ":Neotree buffers toggle<CR>", { desc = "Show a list of currently open buffers" }, opts)
-map(
-	"n",
-	"<leader>ng",
-	":Neotree git_status toggle<CR>",
-	{ desc = "Show the output of git status in a tree layout" },
-	opts
-)
-
-map("n", "<C-f>", "gg=G<C-o>", { desc = "indent file" }, opts)
-
-map({ "n", "x", "o" }, "<C-m>", function()
-	require("flash").jump()
-end, { desc = "Flash" })
-
--- Copy filepath to the clipboard
-map("n", "<leader>fp", function()
-	local filePath = vim.fn.expand("%:~") -- Gets the file path relative to the home directory
-	vim.fn.setreg("+", filePath) -- Copy the file path to the clipboard register
-	print("File path copied to clipboard: " .. filePath)
-end, { desc = "Copy file path to clipboard" }, opts)
-
-map("v", "J", ":m '>+1<CR>gv=gv", { desc = "moves lines down in visual selection" }, opts)
-map("v", "K", ":m '<-2<CR>gv=gv", { desc = "moves lines up in visual selection" }, opts)
-
-map("n", "<leader>cc", ":CccPick<CR>", { desc = "Color pick" }, opts)
-
-map({ "n", "t" }, "<C-b>", function()
-	vim.cmd([[silent! :FloatermToggle]], opts)
+-- floating terminal toggle
+Map({ "n", "t" }, "<leader>\\", function()
+    vim.cmd([[silent! :FloatermToggle]])
 end, { desc = "Toggle floating terminal" })
 
-map("t", "<C-j>", function()
-	require("floaterm.api").cycle_term_bufs("prev")
+Map({ "t" }, "<leader>[", "<C-\\><C-n>", { desc = "Terminal visual mode" })
+
+Map("t", "<C-j>", function()
+    require("floaterm.api").cycle_term_bufs("prev")
 end, { desc = "Previous terminal" })
-map("t", "<C-k>", function()
-	require("floaterm.api").cycle_term_bufs("next")
+
+Map("t", "<C-k>", function()
+    require("floaterm.api").cycle_term_bufs("next")
 end, { desc = "Next terminal" })
 
-map({ "n", "x", "o" }, "s", function()
-	require("flash").jump()
+-- better movement in wrapped text
+Map("n", "j", function()
+    return vim.v.count == 0 and "gj" or "j"
+end, { expr = true, desc = "Down (wrap-aware)" })
+
+Map("n", "k", function()
+    return vim.v.count == 0 and "gk" or "k"
+end, { expr = true, desc = "Up (wrap-aware)" })
+
+Map("n", "<ESC>", ":nohlsearch<CR>", { desc = "Clear search highlights" })
+
+Map("n", "n", "nzzzv", { desc = "Next search result (centered)" })
+Map("n", "N", "Nzzzv", { desc = "Previous search result (centered)" })
+Map("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
+Map("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
+
+--------------------------------------------------
+-- Surround visual selections
+--------------------------------------------------
+Map("v", "<leader>'", "c''<ESC>P", { desc = "Surround with single quotes" })
+Map("v", '<leader>"', 'c""<ESC>P', { desc = "Surround with double quotes" })
+Map("v", "<leader>`", "c``<ESC>P", { desc = "Surround with single quotes" })
+Map("v", "<leader>(", "c()<ESC>P", { desc = "Surround with parentheses" })
+Map("v", "<leader>{", "c{}<ESC>P", { desc = "Surround with braces" })
+Map("v", "<leader>[", "c[]<ESC>P", { desc = "Surround with brackets" })
+Map("v", "<leader><", "c<><ESC>P", { desc = "Surround with angle brackets" })
+
+--------------------------------------------------
+-- Buffer navigation
+--------------------------------------------------
+Map("n", "L", ":bnext<CR>", { desc = "Next buffer" })
+Map("n", "H", ":bprevious<CR>", { desc = "Previous buffer" })
+
+--------------------------------------------------
+-- Window navigation & resizing
+--------------------------------------------------
+Map("n", "<C-h>", "<C-w>h", { desc = "Move to left window" })
+Map("n", "<C-j>", "<C-w>j", { desc = "Move to bottom window" })
+Map("n", "<C-k>", "<C-w>k", { desc = "Move to top window" })
+Map("n", "<C-l>", "<C-w>l", { desc = "Move to right window" })
+
+Map("n", "<leader>sv", ":vsplit<CR>", { desc = "Split window vertically" })
+Map("n", "<leader>sh", ":split<CR>", { desc = "Split window horizontally" })
+
+Map("n", "<C-Up>", ":resize +2<CR>", { desc = "Increase window height" })
+Map("n", "<C-Down>", ":resize -2<CR>", { desc = "Decrease window height" })
+Map("n", "<C-Left>", ":vertical resize -2<CR>", { desc = "Decrease window width" })
+Map("n", "<C-Right>", ":vertical resize +2<CR>", { desc = "Increase window width" })
+
+--------------------------------------------------
+-- Move lines / visual selections
+--------------------------------------------------
+Map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+Map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
+
+Map("v", "<", "<gv", { desc = "Indent left and reselect" })
+Map("v", ">", ">gv", { desc = "Indent right and reselect" })
+Map("n", "J", "mzJ`z", { desc = "Join lines and keep cursor position" })
+
+--------------------------------------------------
+-- Word manipulation
+--------------------------------------------------
+Map("n", "<leader>wg", [[:%s/\<<C-r><C-w>\>//gI<Left><Left><Left>]], { desc = "Replace word under cursor globally" })
+Map("n", "<leader>wl", [[:s/\<<C-r><C-w>\>//g<Left><Left>]], { desc = "Replace word under cursor in line" })
+Map("n", "<leader>wp", "bvep", { desc = "Replace word under cursor with clipboard" })
+Map("n", "<leader>wr", [[:%s/\<<C-r><C-w>\>.//gI<CR><ESC>]], { desc = "Remove word under cursor globally" })
+Map("n", "<leader>wd", [[:s/\<<C-r><C-w>\>.//gI<CR><ESC>]], { desc = "Remove word under cursor in line" })
+
+--------------------------------------------------
+-- Path, diagnostics, whitespace, comments
+--------------------------------------------------
+Map("n", "<leader>fp", function()
+    local path = vim.fn.expand("%:p")
+    vim.fn.setreg("+", path)
+    print("file:", path)
+end, { desc = "Copy full file path to clipboard" })
+
+Map("n", "<leader>td", function()
+    vim.diagnostic.enable(not vim.diagnostic.is_enabled())
+end, { desc = "Toggle diagnostics" })
+
+Map("n", "<leader>rt", function()
+    local cursor_pos = vim.api.nvim_win_get_cursor(0)
+    local original_line_count = vim.fn.line("$")
+    vim.cmd([[
+    let save_search = @/
+    %s/\s\+$//e
+    let @/ = save_search
+  ]])
+    vim.cmd("nohlsearch")
+    vim.api.nvim_win_set_cursor(0, cursor_pos)
+    local new_line_count = vim.fn.line("$")
+    if new_line_count == original_line_count then
+        print("No trailing whitespace found")
+    else
+        print("Trailing whitespaces removed")
+    end
+end, { desc = "Remove trailing whitespace" })
+
+Map("n", "<leader>rc", function()
+    local ft = vim.bo.filetype
+    local cursor_pos = vim.api.nvim_win_get_cursor(0)
+    local patterns = {
+        lua = "--.*/",
+        c = "\\/\\/.*/",
+        c3 = "\\/\\/.*/",
+        cpp = "\\/\\/.*/",
+        make = "\\#.*/",
+        json = "\\/\\/.*/",
+        jsonc = "\\/\\/.*/",
+    }
+    local pattern = patterns[ft]
+    if not pattern then
+        print("No comment pattern defined for filetype: " .. ft)
+        return
+    end
+    vim.cmd("%s/" .. pattern)
+    vim.cmd("g/^\\s*$/d")
+    pcall(vim.api.nvim_win_set_cursor, 0, cursor_pos)
+    vim.cmd("nohlsearch")
+end, { desc = "Remove all comments" })
+
+--------------------------------------------------
+-- Obsidian
+--------------------------------------------------
+Map("n", "<leader>nn", function()
+    vim.cmd("Obsidian workspace")
+    vim.defer_fn(function()
+        vim.cmd("Obsidian new")
+    end, 500)
+end, { desc = "New Obsidian note" })
+
+Map("n", "<leader>nf", "<cmd>Obsidian quick_switch<cr>", { desc = "Find note" })
+Map("n", "<leader>ns", "<cmd>Obsidian search<cr>", { desc = "Search notes" })
+Map("n", "<leader>nt", "<cmd>Obsidian today<cr>", { desc = "Today's daily note" })
+Map("n", "<leader>nw", "<cmd>Obsidian workspace<cr>", { desc = "Switch workspace" })
+
+--------------------------------------------------
+-- Fzf-lua
+--------------------------------------------------
+Map("n", "<leader>fh", function()
+    require("fzf-lua").help_tags()
+end, { desc = "FZF Help Tags" })
+Map("n", "<leader>'", function()
+    require("fzf-lua").live_grep()
+end, { desc = "FZF grep" })
+Map("n", "<leader>xx", function()
+    require("fzf-lua").diagnostics_document()
+end, { desc = "FZF Document Diagnostics" })
+Map("n", "<leader>xX", function()
+    require("fzf-lua").diagnostics_workspace()
+end, { desc = "FZF Workspace Diagnostics" })
+
+--------------------------------------------------
+-- Gitsigns
+--------------------------------------------------
+Map("n", "]h", function()
+    require("gitsigns").nav_hunk("next")
+end, { desc = "Next git hunk" })
+Map("n", "[h", function()
+    require("gitsigns").nav_hunk("prev")
+end, { desc = "Previous git hunk" })
+Map("n", "<leader>cs", function()
+    require("gitsigns").stage_hunk()
+end, { desc = "Stage hunk" })
+Map("n", "<leader>cr", function()
+    require("gitsigns").reset_hunk()
+end, { desc = "Reset hunk" })
+Map("n", "<leader>cp", function()
+    require("gitsigns").preview_hunk()
+end, { desc = "Preview hunk" })
+Map("n", "<leader>cb", function()
+    require("gitsigns").blame_line({ full = true })
+end, { desc = "Blame line" })
+Map("n", "<leader>cB", function()
+    require("gitsigns").toggle_current_line_blame()
+end, { desc = "Toggle inline blame" })
+Map("n", "<leader>cd", function()
+    require("gitsigns").diffthis()
+end, { desc = "Diff this" })
+
+--------------------------------------------------
+-- Diagnostics
+--------------------------------------------------
+Map("n", "gL", function()
+    vim.diagnostic.setloclist({ open = true })
+end, { desc = "Open diagnostic list" })
+Map("n", "gl", vim.diagnostic.open_float, { desc = "Show line diagnostics" })
+
+--------------------------------------------------
+-- Misc plugins
+--------------------------------------------------
+Map("n", "<leader>cc", ":CccPick<CR>", { desc = "Color picker" })
+Map("n", "<leader>?", function()
+    require("which-key").show({ global = false })
+end, { desc = "Show which-key" })
+
+Map("n", "<leader>i", "^", { desc = "Go to beginning of line" })
+Map("n", "<leader>o", "$", { desc = "Go to end of line" })
+
+Map("n", "<leader><leader>", function() require('fff').find_files() end, { desc = 'FFFind files' })
+
+Map("n", "<leader>G", function() require('fff').live_grep() end, { desc = 'FFF live grep' })
+
+Map("n", "<leader>W", function() require('fff').live_grep_under_cursor() end,
+    { desc = 'FFF live grep under curosr' })
+
+Map("n", "<leader>fs", function() require('fff').scan_files() end,
+    { desc = 'FFF scan files' })
+
+Map("n", "<leader>ff", function() require('fff').find_files_in_dir() end,
+    { desc = 'FFFind files in dir' })
+
+-- require('fff').change_indexing_directory(new_path) -- change root
+-- -- Programmatic search (no UI). Useful for plugin integrations.
+-- require('fff').file_search(query, opts)            -- fuzzy search files / dirs / mixed
+-- require('fff').content_search(query, opts)         -- programmatic grep
+
+--------------------------------------------------
+-- Snacks Pickers & Explorer
+--------------------------------------------------
+-- Map("n", "<leader><leader>", function()
+-- 	Snacks.picker.smart()
+-- end, { desc = "Smart Find Files" })
+Map("n", "<leader>;", function()
+    Snacks.picker.buffers()
+end, { desc = "Buffers" })
+Map("n", "<leader>:", function()
+    Snacks.picker.command_history()
+end, { desc = "Command History" })
+Map("n", "<leader>nh", function()
+    Snacks.picker.notifications()
+end, { desc = "Notification History" })
+Map("n", "<leader>se", function()
+    Snacks.explorer()
+end, { desc = "File Explorer" })
+
+-- find
+Map("n", "<leader>sc", function()
+    Snacks.picker.files({ cwd = vim.fn.stdpath("config") })
+end, { desc = "Config Files" })
+
+Map("n", "<leader>sg", function()
+    Snacks.picker.git_files()
+end, { desc = "Find Git Files" })
+
+Map("n", "<leader>sp", function()
+    Snacks.picker.projects()
+end, { desc = "Projects" })
+
+Map("n", "<leader>r<leader>", function()
+    Snacks.picker.recent()
+end, { desc = "Recent" })
+
+-- git
+Map("n", "<leader>gb", function()
+    Snacks.picker.git_branches()
+end, { desc = "Git Branches" })
+Map("n", "<leader>gl", function()
+    Snacks.picker.git_log()
+end, { desc = "Git Log" })
+Map("n", "<leader>gL", function()
+    Snacks.picker.git_log_line()
+end, { desc = "Git Log Line" })
+Map("n", "<leader>gs", function()
+    Snacks.picker.git_status()
+end, { desc = "Git Status" })
+Map("n", "<leader>gS", function()
+    Snacks.picker.git_stash()
+end, { desc = "Git Stash" })
+Map("n", "<leader>gd", function()
+    Snacks.picker.git_diff()
+end, { desc = "Git Diff (Hunks)" })
+Map("n", "<leader>gf", function()
+    Snacks.picker.git_log_file()
+end, { desc = "Git Log File" })
+
+-- gh
+Map("n", "<leader>gi", function()
+    Snacks.picker.gh_issue()
+end, { desc = "GitHub Issues (open)" })
+Map("n", "<leader>gI", function()
+    Snacks.picker.gh_issue({ state = "all" })
+end, { desc = "GitHub Issues (all)" })
+Map("n", "<leader>gp", function()
+    Snacks.picker.gh_pr()
+end, { desc = "GitHub Pull Requests (open)" })
+Map("n", "<leader>gP", function()
+    Snacks.picker.gh_pr({ state = "all" })
+end, { desc = "GitHub Pull Requests (all)" })
+
+-- search
+Map("n", '<leader>s"', function()
+    Snacks.picker.registers()
+end, { desc = "Registers" })
+Map("n", "<leader>s/", function()
+    Snacks.picker.search_history()
+end, { desc = "Search History" })
+Map("n", "<leader>sa", function()
+    Snacks.picker.autocmds()
+end, { desc = "Autocmds" })
+
+-- flash
+
+Map({ "n", "x", "o" }, "m", function()
+    require("flash").jump()
 end, { desc = "flash" })
-map({ "n", "x", "o" }, "S", function()
-	require("flash").treesitter()
+
+Map({ "n", "x", "o" }, "S", function()
+    require("flash").treesitter()
 end, { desc = "flash treesitter" })
-map("o", "r", function()
-	require("flash").remote()
+
+Map("o", "<C -= >", function()
+    require("flash").remote()
 end, { desc = "remote flash" })
-map({ "o", "x" }, "R", function()
-	require("flash").treesitter_search()
+
+Map({ "o", "x" }, "<C-+>", function()
+    require("flash").treesitter_search()
 end, { desc = "treesitter search" })
-map({ "c" }, "<c-c>", function()
-	require("flash").toggle()
+
+Map({ "c" }, "<C-c>", function()
+    require("flash").toggle()
 end, { desc = "toggle flash search" })
 
--- native neovim keymaps
--- fzf-lua keymaps
-map("n", "<leader>fd", "<cmd>FzfLua lsp_finder<CR>", opts) -- LSP Finder (definition + references)
-map("n", "<leader>fr", "<cmd>FzfLua lsp_references<CR>", opts) -- Show all references to the symbol under the cursor
-map("n", "<leader>ft", "<cmd>FzfLua lsp_typedefs<CR>", opts) -- Jump to the type definition of the symbol under the cursor
-map("n", "<leader>fs", "<cmd>FzfLua lsp_document_symbols<CR>", opts) -- List all symbols (functions, classes, etc.) in the current file
-map("n", "<leader>fw", "<cmd>FzfLua lsp_workspace_symbols<CR>", opts) -- Search for any symbol across the entire project/workspace
-map("n", "<leader>fi", "<cmd>FzfLua lsp_implementations<CR>", opts) -- Go to implementation
+-- ouroboros
 
--- === DAP keymaps ===
-map("n", "<leader>dc", ":lua require'dap'.continue()<CR>", opts) -- Continue / Start
-map("n", "<leader>do", ":lua require'dap'.step_over()<CR>", opts) -- Step over
-map("n", "<leader>di", ":lua require'dap'.step_into()<CR>", opts) -- Step into
-map("n", "<leader>du", ":lua require'dap'.step_out()<CR>", opts) -- Step out
-map("n", "<leader>db", ":lua require'dap'.toggle_breakpoint()<CR>", opts) -- Toggle breakpoint
-map("n", "<leader>dr", ":lua require'dap'.repl.open()<CR>", opts) -- Open DAP REPL
-map("n", "<leader>dt", ":lua require('dapui').toggle()<CR>", opts)
+Map("n", "<leader>p", ":Ouroboros<CR>", { desc = "switch between header/source file" })
+Map("n", "<leader>ss", ":vsplit | Ouroboros<CR>", { desc = "vertical split switch between header/source file" })
+Map("n", "<leader>sS", ":split | Ouroboros<CR>", { desc = "horizontal split switch between header/source file" })
+
+-- tmux navigator
+Map("t", "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>", { desc = "tmux navigate left" })
+Map("t", "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>", { desc = "tmux navigate down" })
+Map("t", "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>", { desc = "tmux navigate up" })
+Map("t", "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>", { desc = "tmux navigate right" })
+Map("t", "<c-n>", "<cmd><C-U>TmuxNavigatePrevious<cr>", { desc = "tmux navigate previous" })
+
+-- Render Markdown
+Map("n", "<leader>mt", ":RenderMarkdown toggle<CR>", { desc = "Toggle md rendering" })

@@ -1,4 +1,1 @@
-return {
-  ---@type Flash.Config
-  opts = {},
-}
+require("flash").setup({})

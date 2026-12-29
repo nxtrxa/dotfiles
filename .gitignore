@@ -14,6 +14,9 @@
 
 # Allowlist specific config files inside those directories
 !nvim/*.lua
+!nvim/after/*
+!nvim/lua/*
+!nvim/colors/*
 !tmux/*.tmux
 !tmux/plugins/*
 !tmux/scripts/*

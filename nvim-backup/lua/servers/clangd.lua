@@ -1,20 +1,19 @@
---- @param capabilities table LSP client capabilities (typically from nvim-cmp or similar)
---- @return nil
-return function(capabilities)
-	vim.lsp.config("clangd", {
-		capabilities = capabilities,
-		cmd = {
-			"clangd",
-			"--offset-encoding=utf-16",
-			"--background-index",
-			"--clang-tidy",
-			"--header-insertion=iwyu",
-		},
-		filetypes = { "c", "cpp", "h", "hpp", "cu", "cxx", "objc", "objcpp", "proto" },
-		init_options = {
-			fallbackFlags = {
-				"-xc",
-			},
-		},
-	})
-end
+vim.lsp.config("clangd", {
+	cmd = {
+		"clangd",
+		"--offset-encoding=utf-16",
+		"--background-index",
+		"--clang-tidy",
+		"--header-insertion=never",
+	},
+	filetypes = { "c", "c.doxygen", "cpp", "cpp.doxygen", "objc", "objcpp", "cuda" },
+	root_markers = {
+		".clangd",
+		".clang-tidy",
+		".clang-format",
+		"compile_commands.json",
+		"compile_flags.txt",
+		"configure.ac", -- AutoTools
+		".git",
+	},
+})

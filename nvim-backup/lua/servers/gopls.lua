@@ -1,8 +1,16 @@
---- @param capabilities table LSP client capabilities (typically from nvim-cmp or similar)
---- @return nil
-return function(capabilities)
-	vim.lsp.config('gopls', {
-		capabilities = capabilities,
-		filetypes = { "go" },
-	})
-end
+---@type vim.lsp.Config
+vim.lsp.config("gopls",
+ {
+  cmd = { 'gopls' },
+  filetypes = { 'go', 'gomod', 'gowork', 'gotmpl' },
+  settings = {
+    gopls = {
+      analyses = {
+        unusedparams = true,
+        shadow = true,
+      },
+      staticcheck = true,
+      gofumpt = true,
+    },
+  },
+})
